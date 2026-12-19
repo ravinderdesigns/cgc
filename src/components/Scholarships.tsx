@@ -24,12 +24,6 @@ export function Scholarships() {
           strokeWidth="1.5"
           strokeOpacity="0.4"
         />
-        <path
-          d="M420 490 C 560 400, 660 320, 740 255"
-          stroke="#0755DB"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
-        />
       </svg>
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">

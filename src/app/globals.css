@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root {
+  --cgc-cobalt: #0755db;
+  --cgc-cobalt-deep: #043ba3;
+  --cgc-ink: #111c29;
+  --cgc-navy-footer: #0b1420;
+  --cgc-yellow: #f8cd42;
+  --cgc-cream: #f7f6f2;
+  --cgc-white: #ffffff;
+  --cgc-slate: #64748b;
+  --cgc-border: rgba(17, 28, 41, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cgc-cream);
+    color: var(--cgc-ink);
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--cgc-cream);
+    color: var(--cgc-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--cgc-yellow);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Type Scale */
+.display-hero {
+  font-size: clamp(2.4rem, 7.6vw, 7.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+@keyframes hero-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress {
+  transform-origin: left center;
+  animation: hero-progress-fill 6s linear forwards;
+}
+
+.display-section {
+  font-size: clamp(1.95rem, 5.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.outline-display {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.42);
+  paint-order: stroke fill;
+}
+
+.outline-display-dark {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(7, 85, 219, 0.22);
+  paint-order: stroke fill;
+}
+
+/* Signature Brand Gradient Surfaces */
+.bg-electric-gradient {
+  background: linear-gradient(135deg, #0755db 0%, #6639ef 100%);
+}
+
+.bg-electric-gradient:hover {
+  background: linear-gradient(135deg, #0544b8 0%, #5528d9 100%);
+}
+
+.bg-cinematic-gradient {
+  background: linear-gradient(135deg, #071b38 0%, #0755db 100%);
+}
+
+.bg-golden-gradient {
+  background: linear-gradient(135deg, #f8cd42 0%, #ff9f43 100%);
+}
+
+.bg-cgc-gradient {
+  background: linear-gradient(135deg, #071b38 0%, #0755db 100%);
+}
+
+.bg-announcement-gradient {
+  background: linear-gradient(90deg, #0755db 0%, #3a46e6 50%, #6639ef 100%);
+}
+
+/* Angled Editorial Photo Masks */
+.clip-slant-left {
+  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+}
+
+.clip-slant-right {
+  clip-path: polygon(0% 0%, 92% 0%, 100% 100%, 8% 100%);
+}
+
+.clip-slant-card {
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+}
+
+.clip-slant-subtle {
+  clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
+}
+
+/* Lightweight CSS Marquee */
+@keyframes cgc-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cgc-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.is-paused,
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Announcement Ribbon Seamless Infinite Marquee */
+@keyframes cgc-announcement-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: cgc-announcement-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.announcement-track.is-paused,
+.announcement-wrapper:hover .announcement-track,
+.announcement-wrapper:focus-within .announcement-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on custom horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll-behavior & animations */
+section {
+  contain: layout style;
+}
+
+/* Respect Reduced Motion Strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+
+  .announcement-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-block: 0.5rem;
+  }
+
+  .announcement-duplicate {
+    display: none;
+  }
+
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
